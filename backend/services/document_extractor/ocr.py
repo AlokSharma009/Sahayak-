@@ -6,7 +6,6 @@ from typing import Optional
 from fastapi import APIRouter, File, UploadFile, Form, HTTPException, status, Header
 from services.auth import verify_access_token
 import pypdf
-import easyocr
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 import pytesseract
 
@@ -22,15 +21,7 @@ ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".pdf"}
 UPLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "storage" / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-# Lazy-loaded EasyOCR reader singleton (kept for compatibility)
-_ocr_reader: Optional[easyocr.Reader] = None
-
-
-def get_ocr_reader() -> easyocr.Reader:
-    global _ocr_reader
-    if _ocr_reader is None:
-        _ocr_reader = easyocr.Reader(['en'], gpu=False)
-    return _ocr_reader
+# Lazy-loaded EasyOCR reader singleton removed for deployment bundle size optimization
 
 
 def preprocess_image_bytes(image_bytes: bytes) -> bytes:

@@ -1,0 +1,32 @@
+# Exclude local development and build artifacts
+node_modules/
+dist/
+dist-ssr/
+out/
+.vercel/
+
+# Exclude editor and config directories
+.vscode/
+.idea/
+.git/
+.gitignore
+.oxlintrc.json
+tsconfig*.json
+
+# Exclude local database and uploaded files
+backend/storage/
+
+# Exclude frontend source and assets from backend deployment
+src/
+public/
+index.html
+package.json
+package-lock.json
+vite.config.ts
+tailwind.config.js
+postcss.config.js
+
+# Exclude non-backend subprojects
+extension/
+html_files/
+text extractor/
